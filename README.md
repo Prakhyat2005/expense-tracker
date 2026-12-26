@@ -5,11 +5,12 @@ A Python and Streamlit application for recording expenses, reviewing transaction
 ## Features
 
 - Add and delete expense records.
-- View and filter expenses.
-- Export expense data as CSV (where enabled in the app).
-- Track a monthly budget.
-- Review category-wise and time-based spending analytics.
-- Store records locally in an SQLite database.
+- View and filter expenses by category, date, and amount.
+- Download filtered expense data as a CSV file.
+- Track a monthly budget and review budget alerts.
+- Explore category-wise, daily, weekly, and monthly spending analytics.
+- Generate expense forecasts, spending clusters, and anomaly-detection insights when sufficient data is available.
+- Store records locally in SQLite.
 
 ## Tech stack
 
@@ -31,9 +32,7 @@ expense-tracker/
 ├── ml_models.py
 ├── requirements.txt
 ├── README.md
-├── *_test.py
-└── docs/
-    └── project-report.docx
+└── supporting scripts
 ```
 
 ## Setup and run
@@ -56,7 +55,7 @@ Use Python 3.10 or later.
    Windows PowerShell:
 
    ```powershell
-   .\\.venv\\Scripts\\Activate.ps1
+   .\.venv\Scripts\Activate.ps1
    ```
 
    macOS/Linux:
@@ -79,18 +78,10 @@ Use Python 3.10 or later.
 
 The application creates `expenses.db` locally when the database module initializes. The database is intentionally excluded from version control so personal expense records are not published.
 
-## Tests
+## Supporting scripts
 
-The repository includes test scripts. Run them with the project's test runner after installing the dependencies, for example:
-
-```bash
-python -m pytest
-```
+The repository includes small scripts for inserting a sample expense, inspecting analysis output, displaying charts, and checking the SQLite connection. These are manual utility scripts rather than a configured automated test suite.
 
 ## Data and privacy
 
-Expense records are stored in a local SQLite file named `expenses.db`. Do not commit this database or add real personal/financial records to the repository. Each user should create their own local database by running the application.
-
-## Project report
-
-The accompanying project report is available in [`docs/project-report.docx`](docs/project-report.docx).
+Expense records are stored in a local SQLite file named `expenses.db`. Do not commit this database or add real personal or financial records to the repository. Each user should create their own local database by running the application.
